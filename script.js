@@ -126,24 +126,8 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
   });
 });
 
-/* ============================================================
-   THEME TOGGLE — dark ↔ light
-   ============================================================ */
-(function () {
-  const html   = document.documentElement;
-  const btn    = document.getElementById('themeToggle');
-  if (!btn) return;
-
-  /* Restore saved preference; site defaults to dark */
-  const saved  = localStorage.getItem('theme') || 'dark';
-  html.setAttribute('data-theme', saved);
-
-  btn.addEventListener('click', () => {
-    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    html.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-  });
-}());
+/* Site is light-only; drop any saved dark-mode preference. */
+try { localStorage.removeItem('theme'); } catch (e) {}
 
 /* ============================================================
    EXPERIENCE V2 — Toggle: Resume ↔ Reflections
@@ -176,50 +160,3 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
     });
   });
 }());
-
-/* ============================================================
-   ORG LOGO TOOLTIP — shows on hover for .org-logo-link
-   ============================================================ */
-(function () {
-  const tip = document.createElement('div');
-  tip.className = 'org-logo-tip';
-  tip.innerHTML = '<img src="" alt="" /><span></span>';
-  document.body.appendChild(tip);
-
-  const tipImg = tip.querySelector('img');
-  const tipLabel = tip.querySelector('span');
-
-  function showTip(e) {
-    const el = e.currentTarget;
-    tipImg.src = el.dataset.logo || '';
-    tipLabel.textContent = el.dataset.org || el.textContent;
-    tip.classList.add('visible');
-    moveTip(e);
-  }
-
-  function moveTip(e) {
-    const x = e.clientX;
-    const y = e.clientY;
-    const tw = tip.offsetWidth;
-    const th = tip.offsetHeight;
-    const margin = 14;
-    let left = x + margin;
-    let top = y - th / 2;
-    if (left + tw > window.innerWidth - 8) left = x - tw - margin;
-    if (top < 8) top = 8;
-    if (top + th > window.innerHeight - 8) top = window.innerHeight - th - 8;
-    tip.style.left = left + 'px';
-    tip.style.top = top + 'px';
-  }
-
-  function hideTip() {
-    tip.classList.remove('visible');
-  }
-
-  document.querySelectorAll('.org-logo-link').forEach(el => {
-    el.addEventListener('mouseenter', showTip);
-    el.addEventListener('mousemove', moveTip);
-    el.addEventListener('mouseleave', hideTip);
-  });
-}());
-
