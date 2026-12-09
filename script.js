@@ -26,13 +26,6 @@ root.style.setProperty('--glass-blur', `${LIQUID_SITE_CONFIG.glass.blurPx}px`);
 root.style.setProperty('--glass-saturate', LIQUID_SITE_CONFIG.glass.saturate);
 root.style.setProperty('--glass-highlight', `rgba(255, 255, 255, ${LIQUID_SITE_CONFIG.glass.highlightOpacity})`);
 
-document.querySelectorAll('.exp-card, .project-card, .life-panel').forEach((element, index) => {
-  if (!element.classList.contains('fade-in')) {
-    element.classList.add('fade-in');
-    element.style.transitionDelay = `${(index % 3) * 90}ms`;
-  }
-});
-
 function updateActiveNav() {
   if (!sections.length) return;
 
@@ -111,8 +104,6 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.fade-in').forEach(element => element.classList.add('visible'));
 }
 
-/* Hero parallax disabled — hero uses side-by-side layout, parallax causes text/photo to desync */
-
 document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener('click', event => {
     const href = link.getAttribute('href');
@@ -128,35 +119,3 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
 
 /* Site is light-only; drop any saved dark-mode preference. */
 try { localStorage.removeItem('theme'); } catch (e) {}
-
-/* ============================================================
-   EXPERIENCE V2 — Toggle: Resume ↔ Reflections
-   ============================================================ */
-(function () {
-  const section = document.getElementById('experience');
-  const toggle  = document.getElementById('expV2Toggle');
-  const track   = document.getElementById('expV2Track');
-  if (!section || !toggle || !track) return;
-
-  const buttons = toggle.querySelectorAll('.exp-v2-btn');
-
-  function positionTrack(btn) {
-    track.style.width     = btn.offsetWidth + 'px';
-    track.style.transform = `translateX(${btn.offsetLeft}px)`;
-  }
-
-  /* Set initial position after layout */
-  requestAnimationFrame(() => {
-    const active = toggle.querySelector('.exp-v2-btn.active');
-    if (active) positionTrack(active);
-  });
-
-  buttons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      buttons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      section.dataset.expmode = btn.dataset.mode;
-      positionTrack(btn);
-    });
-  });
-}());

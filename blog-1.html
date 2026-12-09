@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="How recommendation systems, multimodal learning, and LLMs gradually led me to the same research question." />
+  <meta name="description" content="How LLMs, multimodal learning, and recommender systems gradually led me to the same research question." />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Three Internships, One Question · Kaylee Xu" />
-  <meta property="og:description" content="How recommendation systems, multimodal learning, and LLMs gradually led me to the same research question." />
+  <meta property="og:description" content="How LLMs, multimodal learning, and recommender systems gradually led me to the same research question." />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Three Internships, One Question · Kaylee Xu" />
-  <meta name="twitter:description" content="How recommendation systems, multimodal learning, and LLMs gradually led me to the same research question." />
+  <meta name="twitter:description" content="How LLMs, multimodal learning, and recommender systems gradually led me to the same research question." />
   <link rel="canonical" href="blog-1.html" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=kx1" />
   <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon-64.png?v=kx1" />
@@ -18,27 +18,28 @@
   <title>Three Internships, One Question · Kaylee Xu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Gilda+Display&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=square-20261207" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Gilda+Display&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=life12-20261209" />
 </head>
 <body class="blog-body">
 
 <nav id="nav">
   <a href="index.html" class="nav-logo">KX's</a>
   <ul class="nav-links">
-    <li><a href="index.html#about">About</a></li>
-    <li><a href="index.html#experience">Experience</a></li>
-    <li><a href="index.html#blogs">Writings</a></li>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="writings.html" class="active" aria-current="page">Writings</a></li>
+    <li><a href="life.html">Life</a></li>
   </ul>
   <button class="nav-menu-btn" id="navMenuBtn" aria-label="Open menu">&#9776;</button>
 </nav>
 
+<!-- Mobile nav drawer -->
 <div class="nav-drawer" id="navDrawer">
   <button class="drawer-close" id="drawerClose" aria-label="Close menu">&#215;</button>
   <ul>
-    <li><a href="index.html#about">About</a></li>
-    <li><a href="index.html#experience">Experience</a></li>
-    <li><a href="index.html#blogs">Writings</a></li>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="writings.html" class="active" aria-current="page">Writings</a></li>
+    <li><a href="life.html">Life</a></li>
   </ul>
 </div>
 <div class="nav-overlay" id="navOverlay"></div>
@@ -47,10 +48,10 @@
 <article class="blog-post">
 
   <header class="blog-post-header">
-    <a href="index.html#blogs" class="blog-post-back">&#8592; Writings</a>
+    <a href="writings.html" class="blog-post-back">&#8592; Writings</a>
     <div class="blog-post-tag">Essay</div>
     <h1 class="blog-post-title">Three Internships, One&nbsp;Question</h1>
-    <p class="blog-post-subtitle">How recommendation systems, multimodal learning, and LLMs gradually led me to the same research question.</p>
+    <p class="blog-post-subtitle">How LLMs, multimodal learning, and recommender systems gradually led me to the same research question.</p>
     <div class="blog-post-meta">
       <span>August 2026</span>
       <span>8 min read</span>
@@ -59,14 +60,9 @@
 
   <div class="blog-post-body">
 
-    <p>When people look at my resume, they usually see three different internships. One focused on large language models. One was about multimodal understanding. The most recent one was recommendation systems.</p>
+    <p>Whenever I try to explain my internships, I end up listing them one by one: LLMs at TCL, multimodal understanding at TikTok, recommendation systems at Pinterest. It always sounds like three separate detours. But the more I thought about it, the more they seemed to be asking the same question:</p>
 
-    <p>At first glance, they don't seem to have much in common. For a long time, I thought so too. Only recently did I realize that every project I had chosen was quietly pulling me toward the same question:</p>
-
-    <p class="beat">How can AI truly understand humans?</p>
-
-    <p>Not generate better text. Not rank better recommendations. Not recognize more objects. But understand people.</p>
-
+    <p class="hl-question">How can AI truly understand humans?</p>
 
     <h2>We don't interact with AI through labels.</h2>
 
@@ -74,17 +70,17 @@
 
     <p>Traditional NLP treats this as a classification problem.</p>
 
-    <span class="code-line">"Turn on the AC." <span class="arrow">→</span> Intent = TurnOnAirConditioner <span class="arrow">→</span> Execute</span>
+    <span class="code-line code-tech">"Turn on the AC." <span class="arrow">→</span> Intent = TurnOnAirConditioner <span class="arrow">→</span> Execute</span>
 
     <p>The system works surprisingly well — until people start speaking like people.</p>
 
-    <p class="beat">"It's getting a little warm."<br>
+    <p class="beat beat-plain">"It's getting a little warm."<br>
     "Could you make the room more comfortable?"<br>
     "I'm about to sleep."</p>
 
     <p>None of these utterances explicitly says <em>turn on the air conditioner</em>. Yet humans immediately understand the underlying goal. That made me realize something simple but important: intent isn't expressed directly in language. It has to be inferred.</p>
 
-    <p>Large language models impressed me not because they produced fluent text, but because they began to infer the latent goals behind language rather than merely mapping sentences to labels. Language, I realized, is only one window into human understanding.</p>
+    <p>Large language models impressed me not because they produced fluent text, but because they began to infer the latent goals behind language rather than merely mapping sentences to labels. Language, I realized, is a window into human understanding.</p>
 
 
     <h2>Humans communicate far beyond language.</h2>
@@ -108,7 +104,7 @@
 
     <p>Modern recommender systems have become remarkably good at predicting the next click. Architectures evolved from Deep Crossing and Wide &amp; Deep to DIN, DIEN, Transformer-based sequential recommenders, and increasingly sophisticated user representations. Yet I found myself wondering:</p>
 
-    <p class="beat">Is predicting the next click really the same as understanding a person?</p>
+    <p class="hl-question">Is predicting the next click really the same as understanding a person?</p>
 
     <p>Imagine two users who both search for running shoes. One has just signed up for their first marathon. The other is recovering from an injury. Their next click might look identical. Their underlying intentions are completely different.</p>
 
@@ -123,11 +119,11 @@
 
     <p>Increasingly, I think the future of AI will depend less on building larger models and more on building richer models of people. This is one reason I'm excited about the recent direction of generative recommendation. Traditional recommender systems largely retrieve and rank items from a fixed candidate set. Recent work — including Generative Retrieval, TIGER, and Recommender Systems with Generative Retrieval — suggests a different paradigm. Instead of asking:</p>
 
-    <span class="code-line">Which item should I rank highest?</span>
+    <p class="hl-question">Which item should I rank highest?</p>
 
     <p>we may begin asking:</p>
 
-    <span class="code-line">What internal representation of this person best explains their past — and predicts what they will need next?</span>
+    <p class="hl-question">What internal representation of this person best explains their past — and predicts what they will need next?</p>
 
     <p>That shift feels subtle. I think it's fundamental. Recommendation is gradually becoming less about ranking items and more about modeling humans.</p>
 
