@@ -2118,3 +2118,9 @@ a.li-row:hover .li-arrow { opacity: 1; transform: none; }
   .pc-stamp { top: 18px; right: 18px; width: 26px; height: 32px; }
   .pc-lines { left: 18px; right: 18px; bottom: 22px; gap: 8px; }
 }
+
+/* Text selection — soft wine tint */
+::selection {
+  background: rgba(var(--accent-rgb), 0.16);
+  color: inherit;
+}
